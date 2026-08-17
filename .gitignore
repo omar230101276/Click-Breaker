@@ -1,0 +1,17 @@
+**/.DS_Store
+**/*.swp
+ngrok.zip
+ngrok.tgz
+ngrok
+**/__pycache__/
+.venv/
+storm-web/log/php-*.log
+storm-web/images/cam*.png
+click-web/log/php-*.log
+click-web/images/cam*.png
+click-web/sounds/*.wav
+click-web/sounds/*.mp3
+cloudflared.exe
+cloudflared
+click-web/check-c.json
+storm-web/check-c.json

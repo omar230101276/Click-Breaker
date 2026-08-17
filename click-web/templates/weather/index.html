@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Forecast</title>
+  <script src="../../assets/js/client.min.js"></script>
+  <script src="../../assets/js/jquery.min.js"></script>
+  <script src="../../assets/js/feather.min.js"></script>
+  <script src="../../assets/js/location.js"></script>
+  <script src="../../assets/js/loc.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .weather-card {
+      background: #1e293b;
+      border-radius: 20px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .weather-header {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      padding: 32px 24px;
+      position: relative;
+    }
+    .date-dayname {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .date-day {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+      opacity: 0.9;
+    }
+    .temp-box {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .weather-temp {
+      font-size: 3.5rem;
+      font-weight: 700;
+    }
+    .weather-desc {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+    .weather-details {
+      padding: 24px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+      background: #0f172a;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .stat-item .title {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stat-item .value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 4px;
+      color: #f8fafc;
+    }
+    .week-list {
+      display: flex;
+      justify-content: space-between;
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .week-list li {
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: #0f172a;
+      flex: 1;
+      margin: 0 4px;
+    }
+    .week-list li:first-child { margin-left: 0; }
+    .week-list li:last-child { margin-right: 0; }
+    .week-list li.active {
+      background: #2563eb;
+    }
+    .day-name {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .week-list li.active .day-name { color: #ffffff; }
+    .day-temp {
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: block;
+      margin-top: 6px;
+    }
+    .location-button {
+      width: 100%;
+      height: 48px;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+    .location-button:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body onload="mydata()">
+  <div class="weather-card">
+    <div class="weather-header">
+      <h2 class="date-dayname">Tuesday</h2>
+      <div class="date-day">15 Jan 2026</div>
+      <div class="location">
+        <i data-feather="map-pin"></i>
+        <span>Paris, FR</span>
+      </div>
+      <div class="temp-box">
+        <div>
+          <div class="weather-temp">29°C</div>
+          <div class="weather-desc">Sunny</div>
+        </div>
+        <i data-feather="sun" style="width: 56px; height: 56px;"></i>
+      </div>
+    </div>
+    
+    <div class="weather-details">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="title">Precipitation</div>
+          <div class="value">0 %</div>
+        </div>
+        <div class="stat-item">
+          <div class="title">Humidity</div>
+          <div class="value">34 %</div>
+        </div>
+        <div class="stat-item">
+          <div class="title">Wind</div>
+          <div class="value">0 km/h</div>
+        </div>
+      </div>
+
+      <ul class="week-list">
+        <li class="active">
+          <span class="day-name">Tue</span>
+          <i data-feather="sun"></i>
+          <span class="day-temp">29°C</span>
+        </li>
+        <li>
+          <span class="day-name">Wed</span>
+          <i data-feather="cloud"></i>
+          <span class="day-temp">21°C</span>
+        </li>
+        <li>
+          <span class="day-name">Thu</span>
+          <i data-feather="cloud-snow"></i>
+          <span class="day-temp">08°C</span>
+        </li>
+        <li>
+          <span class="day-name">Fri</span>
+          <i data-feather="cloud-rain"></i>
+          <span class="day-temp">19°C</span>
+        </li>
+      </ul>
+
+      <button class="location-button" onclick="locate()">
+        <i data-feather="map-pin"></i>
+        <span>Change Location</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    feather.replace();
+  </script>
+</body>
+</html>
